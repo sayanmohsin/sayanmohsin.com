@@ -1,7 +1,7 @@
 ---
 import type { Project } from "../data/projects"
 import { projects as catalog } from "../data/projects"
-import { getProjectStatus } from "../lib/projectPresentation"
+import { DEFAULT_PROJECT_ACCENT, getProjectStatus } from "../lib/projectPresentation"
 import ProjectNode from "./ProjectNode.astro"
 
 export interface Props {
@@ -15,11 +15,11 @@ const graphId = `project-graph-${mode}-${project?.slug ?? "catalog"}`
 const graphProjects = mode === "home" ? projects.slice(0, 3) : projects
 const detailNodes = project
   ? [
-      { label: project.tagline, kind: "tagline", accent: project.accent ?? "#e86f35" },
-      ...(project.status ? [{ label: project.status, kind: "status", accent: project.accent ?? "#e86f35" }] : []),
-      ...(project.metrics ?? []).slice(0, 2).map((metric) => ({ label: `${metric.value} · ${metric.label}`, kind: "metric", accent: project.accent ?? "#e86f35" })),
-      ...project.tags.slice(0, 3).map((tag) => ({ label: tag, kind: "tag", accent: project.accent ?? "#e86f35" })),
-      ...(project.highlights ?? []).slice(0, 2).map((highlight) => ({ label: highlight, kind: "highlight", accent: project.accent ?? "#e86f35" })),
+      { label: project.tagline, kind: "tagline", accent: project.accent ?? DEFAULT_PROJECT_ACCENT },
+      ...(project.status ? [{ label: project.status, kind: "status", accent: project.accent ?? DEFAULT_PROJECT_ACCENT }] : []),
+      ...(project.metrics ?? []).slice(0, 2).map((metric) => ({ label: `${metric.value} · ${metric.label}`, kind: "metric", accent: project.accent ?? DEFAULT_PROJECT_ACCENT })),
+      ...project.tags.slice(0, 3).map((tag) => ({ label: tag, kind: "tag", accent: project.accent ?? DEFAULT_PROJECT_ACCENT })),
+      ...(project.highlights ?? []).slice(0, 2).map((highlight) => ({ label: highlight, kind: "highlight", accent: project.accent ?? DEFAULT_PROJECT_ACCENT })),
     ]
   : []
 const nodeCount = mode === "detail" ? detailNodes.length + 1 : graphProjects.length
@@ -95,6 +95,7 @@ const graphData = {
 
 <script>
   import { Application, Graphics } from "pixi.js"
+  import { DEFAULT_PROJECT_ACCENT } from "../lib/projectPresentation"
 
   const graph = document.querySelector<HTMLElement>(".project-graph")
   const graphId = graph?.id ?? ""
@@ -116,7 +117,7 @@ const graphData = {
     let tickerAttached = false
     let pulse = 0
     const pointer = { x: 0, y: 0 }
-    const parseAccent = (value: string) => Number.parseInt(value.replace("#", ""), 16) || 0xe86f35
+    const parseAccent = (value: string) => Number.parseInt(value.replace("#", ""), 16) || Number.parseInt(DEFAULT_PROJECT_ACCENT.slice(1), 16)
 
     const start = async () => {
       const app = new Application()
@@ -131,7 +132,7 @@ const graphData = {
         const graphBounds = graph.getBoundingClientRect()
         points = nodes.map((node) => {
           const bounds = node.getBoundingClientRect()
-          return { x: bounds.left - graphBounds.left + bounds.width / 2, y: bounds.top - graphBounds.top + bounds.height / 2, accent: parseAccent(node.dataset.projectAccent ?? "#e86f35"), slug: node.dataset.projectSlug ?? "" }
+          return { x: bounds.left - graphBounds.left + bounds.width / 2, y: bounds.top - graphBounds.top + bounds.height / 2, accent: parseAccent(node.dataset.projectAccent ?? DEFAULT_PROJECT_ACCENT), slug: node.dataset.projectSlug ?? "" }
         })
       }
 

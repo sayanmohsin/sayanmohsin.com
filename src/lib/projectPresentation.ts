@@ -1,6 +1,6 @@
 import type { Project } from "../data/projects"
 
-export const DEFAULT_PROJECT_ACCENT = "#e86f35"
+export const DEFAULT_PROJECT_ACCENT = "#a3461c"
 export const DEFAULT_PROJECT_STATUS = "in progress"
 
 export function getProjectAccent(project: Pick<Project, "accent">): string {
