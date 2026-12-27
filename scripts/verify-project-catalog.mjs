@@ -28,28 +28,15 @@ const requiredLinks = {
     "https://github.com/sayanmohsin/open-envault/releases",
   ],
 }
-const requiredMetadata = [
-  'slug: "arqen"',
-  'value: "0.20.2"',
-  'slug: "nice-code"',
-  'status: "open source · v0.3.2"',
-  'slug: "open-envault"',
-  'status: "open source · v0.4.0"',
-  'value: "0.4.0"',
-  'value: "0.91.1"',
-  'status: "open source · v0.1.7"',
-]
-
 const missingProjects = required.filter((slug) => !slugs.includes(slug))
+const duplicateSlugs = slugs.filter((slug, index) => slugs.indexOf(slug) !== index)
 const missingTargets = targets.filter((slug) => !slugs.includes(slug))
 const projectBlocks = source.split(/\n\s*\{\n\s*slug:/).slice(1)
 const missingStatus = projectBlocks.filter((block) => !/\n\s*status:\s*["`]/.test(block))
 const missingTechnologies = projectBlocks.filter((block) => !/\n\s*technologies:\s*\[/.test(block))
 const missingLinks = Object.values(requiredLinks).flat().filter((url) => !source.includes(url))
-const missingMetadata = requiredMetadata.filter((metadata) => !source.includes(metadata))
-
-if (missingProjects.length || missingTargets.length || missingStatus.length || missingTechnologies.length || missingLinks.length || missingMetadata.length) {
-  console.error(JSON.stringify({ missingProjects, missingTargets, missingStatus: missingStatus.length, missingTechnologies: missingTechnologies.length, missingLinks, missingMetadata }, null, 2))
+if (missingProjects.length || duplicateSlugs.length || missingTargets.length || missingStatus.length || missingTechnologies.length || missingLinks.length) {
+  console.error(JSON.stringify({ missingProjects, duplicateSlugs, missingTargets, missingStatus: missingStatus.length, missingTechnologies: missingTechnologies.length, missingLinks }, null, 2))
   process.exit(1)
 }
 

@@ -58,7 +58,7 @@ const graphData = {
 
   <div class="project-graph__heading mono">
     <span>{mode === "detail" ? "project shape" : mode === "home" ? "selected work" : "all projects"}</span>
-    <span>{mode !== "detail" ? "verified wiring" : `${String(nodeCount).padStart(2, "0")} nodes`}</span>
+    <span>{mode !== "detail" ? "project connections" : `${String(nodeCount).padStart(2, "0")} nodes`}</span>
   </div>
 
   <div class="project-graph__nodes">
@@ -95,7 +95,7 @@ const graphData = {
 
 <script>
   import { Application, Graphics } from "pixi.js"
-  import { DEFAULT_PROJECT_ACCENT } from "../lib/projectPresentation"
+  import { DEFAULT_PROJECT_ACCENT, getProjectStatus } from "../lib/projectPresentation"
 
   const graph = document.querySelector<HTMLElement>(".project-graph")
   const graphId = graph?.id ?? ""

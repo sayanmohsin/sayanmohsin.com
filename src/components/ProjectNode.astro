@@ -36,6 +36,7 @@ const accent = getProjectAccent(project)
       <span class="project-graph__node-number mono">{String(index + 1).padStart(2, "0")}</span>
       <span class="project-graph__node-symbol" aria-hidden="true">{project.emoji}</span>
       <strong>{project.name}</strong>
+      <span class="project-graph__node-category">{project.tags[0]}</span>
     </>
   )}
 </a>

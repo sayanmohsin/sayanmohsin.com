@@ -18,6 +18,13 @@ const accent = getProjectAccent(project)
     <span>{getProjectStatus(project)}</span>
   </div>
 
+  {project.release && (
+    <a class="project-detail-overview__release" href={project.release.url} target="_blank" rel="noopener noreferrer">
+      <span class="project-detail-overview__release-label mono">{project.release.label}</span>
+      <span class="project-detail-overview__release-version">v{project.release.version} <span aria-hidden="true">↗</span></span>
+    </a>
+  )}
+
   <div class="project-detail-overview__section">
     <p class="eyebrow">built with</p>
     <div class="project-detail-overview__tags mono">
